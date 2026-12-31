@@ -12,7 +12,7 @@ function textos() {
   document.documentElement.lang = L;
   $('es').className = L === 'es' ? 'on' : ''; $('en').className = L === 'en' ? 'on' : '';
   const t = {
-    nombre: ANDERSON.nombre, lema: T(ANDERSON.lema), intro: T(ANDERSON.intro),
+    nombre: ANDERSON.nombre, barco: X('Lancha ', 'Boat: ') + ANDERSON.lancha, lema: T(ANDERSON.lema), intro: T(ANDERSON.intro),
     muestra: ANDERSON.muestra ? X('Versión de muestra. El nombre y algunas fotos son provisionales: faltan el logo, los precios y los videos de Anderson.', 'Sample version. The name and some photos are placeholders until Anderson sends his logo, prices and videos.') : '',
     tr: X('Así es el recorrido', 'How the trip goes'), sr: X('Cinco momentos en un solo paseo.', 'Five moments in a single trip.'),
     tb: X('Arma tu salida', 'Plan your trip'), sb: X('Toca los puestos o usa los botones. En la lancha caben 25.', 'Tap the seats or use the buttons. The boat fits 25.'),
@@ -28,7 +28,7 @@ function textos() {
   for (const k in t) $(k).textContent = t[k];
   $('quien').placeholder = X('Ej. Marta', 'E.g. Martha'); $('dedica').placeholder = X('Familia Pérez', 'The Smith family');
   $('menos').ariaLabel = X('Quitar un puesto', 'Remove a seat'); $('mas').ariaLabel = X('Agregar un puesto', 'Add a seat');
-  $('paradas').innerHTML = PARADAS.map((p, i) => `<article class="parada" style="--i:${i}"><img src="fotos/${p.f}.jpg" alt="" style="object-position:${p.pos}"><div><h3>${T(p.t)}</h3><p>${T(p.d)}</p></div></article>`).join('');
+  $('paradas').innerHTML = PARADAS.map((p, i) => `<article class="parada${p.arriba ? ' arriba' : ''}" style="--i:${i}"><img src="fotos/${p.f}.jpg" alt="${T(p.t)}" style="object-position:${p.pos}"><div><h3>${T(p.t)}</h3><p>${T(p.d)}</p></div></article>`).join('');
   $('consejos').innerHTML = CONSEJOS.map(c => `<div><dt>${T(c[0])}</dt><dd>${T(c[1])}</dd></div>`).join('');
   $('creditos').innerHTML = CREDITOS.map(c => `<li><a href="https://commons.wikimedia.org/wiki/${c[3]}" target="_blank" rel="noopener">${c[0]}</a>, ${c[1]}, ${c[2]}, Wikimedia Commons (${X('recortada', 'cropped')})</li>`).join('');
   pinta(); postal();
@@ -73,7 +73,7 @@ $('guardar').onclick = () => $('lienzo').toBlob(async b => {
 }, 'image/jpeg', .9);
 for (const l of ['es', 'en']) $(l).onclick = () => { L = l; st.set('lang', l); textos(); };
 const vigia = new IntersectionObserver(e => $('fijo').classList.toggle('fuera', e[0].isIntersecting)); vigia.observe($('reservar'));
-textos(); carga('fotos/mar.jpg');
+textos(); carga('fotos/baru.jpg');
 document.fonts?.load('90px Shrikhand').then(postal, () => {});
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 }

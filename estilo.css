@@ -48,3 +48,7 @@ footer{background:var(--hondo);color:#dff3f1;padding:40px 20px;font-size:15px}fo
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:819px){.casco strong{bottom:66px}}
 @media(min-width:820px){.frase{left:auto;right:4vw;width:46vw}}
+.casco strong{bottom:54px}.casco b{position:absolute;left:0;right:0;bottom:26px;text-align:center;font-size:18px;color:var(--hondo)}
+@media(max-width:819px){.casco strong{bottom:86px}.casco b{bottom:58px}}
+.parada.arriba div{inset:0 0 auto;padding:26px 24px 110px;background:linear-gradient(#04222eeb 40%,#06303f00)}
+@media(min-width:820px){.casco strong{font-size:72px;bottom:50px}.casco b{bottom:24px}}
