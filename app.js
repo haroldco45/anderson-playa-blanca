@@ -13,7 +13,7 @@ function textos() {
   $('es').className = L === 'es' ? 'on' : ''; $('en').className = L === 'en' ? 'on' : '';
   const t = {
     nombre: ANDERSON.nombre, lema: T(ANDERSON.lema), intro: T(ANDERSON.intro),
-    muestra: ANDERSON.muestra ? X('Versión de muestra. Nombre y fotos son provisionales: aquí irán el logo, los precios, las fotos y los videos de Anderson.', 'Sample version. Name and photos are placeholders until Anderson sends his logo, prices, photos and videos.') : '',
+    muestra: ANDERSON.muestra ? X('Versión de muestra. El nombre y algunas fotos son provisionales: faltan el logo, los precios y los videos de Anderson.', 'Sample version. The name and some photos are placeholders until Anderson sends his logo, prices and videos.') : '',
     tr: X('Así es el recorrido', 'How the trip goes'), sr: X('Cinco momentos en un solo paseo.', 'Five moments in a single trip.'),
     tb: X('Arma tu salida', 'Plan your trip'), sb: X('Toca los puestos o usa los botones. En la lancha caben 25.', 'Tap the seats or use the buttons. The boat fits 25.'),
     l1: X('Tu nombre', 'Your name'), l2: X('¿Qué día quieres ir?', 'Which day?'), l3: X('Queremos la lancha solo para nosotros', 'We want the boat to ourselves'),
@@ -22,7 +22,7 @@ function textos() {
     tp: X('Tu postal del paseo', 'Your trip postcard'), sp: X('Pon tu foto en el mar y llévate la postal para compartirla.', 'Add your photo in the sea and take the postcard home.'),
     l4: X('¿Quiénes fueron?', 'Who went?'), l5: X('Escoger mi foto', 'Choose my photo'), guardar: X('Guardar o compartir la postal', 'Save or share the postcard'),
     np: X('Tu foto no se sube a ninguna parte: la postal se hace en tu celular.', 'Your photo is never uploaded: the postcard is made on your phone.'),
-    ta: X('Antes de zarpar', 'Before we set off'), pie: X('Playa Blanca, isla Barú, Cartagena de Indias.', 'Playa Blanca, Barú island, Cartagena de Indias.'), cr: X('Créditos de las fotos', 'Photo credits'),
+    ta: X('Antes de zarpar', 'Before we set off'), pie: X('Playa Blanca, isla Barú, Cartagena de Indias. WhatsApp +57 350 845 6963.', 'Playa Blanca, Barú island, Cartagena de Indias. WhatsApp +57 350 845 6963.'), cr: X('Créditos de las fotos', 'Photo credits'),
     fijo: X('Reservar mi puesto', 'Book my seat'),
   };
   for (const k in t) $(k).textContent = t[k];
