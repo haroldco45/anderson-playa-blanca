@@ -52,3 +52,4 @@ footer{background:var(--hondo);color:#dff3f1;padding:40px 20px;font-size:15px}fo
 @media(max-width:819px){.casco strong{bottom:86px}.casco b{bottom:58px}}
 .parada.arriba div{inset:0 0 auto;padding:26px 24px 110px;background:linear-gradient(#04222eeb 40%,#06303f00)}
 @media(min-width:820px){.casco strong{font-size:72px;bottom:50px}.casco b{bottom:24px}}
+.parada.baja img{height:72%}.parada.baja div{top:auto;padding:60px 24px 22px;background:linear-gradient(#06303f00,#06303f 24%)}

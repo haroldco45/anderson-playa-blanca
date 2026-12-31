@@ -18,17 +18,17 @@ function textos() {
     tb: X('Arma tu salida', 'Plan your trip'), sb: X('Toca los puestos o usa los botones. En la lancha caben 25.', 'Tap the seats or use the buttons. The boat fits 25.'),
     l1: X('Tu nombre', 'Your name'), l2: X('¿Qué día quieres ir?', 'Which day?'), l3: X('Queremos la lancha solo para nosotros', 'We want the boat to ourselves'),
     rot: X('Así le llega el mensaje a Anderson', 'This is the message Anderson gets'), enviar: X('Pedir cupo por WhatsApp', 'Ask for seats on WhatsApp'),
-    nota: X('Anderson te confirma por WhatsApp el precio, la hora y el punto de salida.', 'Anderson confirms the price, time and departure point on WhatsApp.'),
+    nota: X('Te atiende ' + ANDERSON.lanchero + ' y te confirma por WhatsApp el precio, la hora y el punto de salida.', ANDERSON.lanchero + ' confirms the price, time and departure point on WhatsApp.'),
     tp: X('Tu postal del paseo', 'Your trip postcard'), sp: X('Pon tu foto en el mar y llévate la postal para compartirla.', 'Add your photo in the sea and take the postcard home.'),
     l4: X('¿Quiénes fueron?', 'Who went?'), l5: X('Escoger mi foto', 'Choose my photo'), guardar: X('Guardar o compartir la postal', 'Save or share the postcard'),
     np: X('Tu foto no se sube a ninguna parte: la postal se hace en tu celular.', 'Your photo is never uploaded: the postcard is made on your phone.'),
-    ta: X('Antes de zarpar', 'Before we set off'), pie: X('Playa Blanca, isla Barú, Cartagena de Indias. WhatsApp +57 350 845 6963.', 'Playa Blanca, Barú island, Cartagena de Indias. WhatsApp +57 350 845 6963.'), cr: X('Créditos de las fotos', 'Photo credits'),
+    ta: X('Antes de zarpar', 'Before we set off'), pie: ANDERSON.lanchero + '. ' + X('Playa Blanca, isla Barú, Cartagena de Indias. WhatsApp +57 350 845 6963.', 'Playa Blanca, Barú island, Cartagena de Indias. WhatsApp +57 350 845 6963.'), cr: X('Créditos de las fotos', 'Photo credits'),
     fijo: X('Reservar mi puesto', 'Book my seat'),
   };
   for (const k in t) $(k).textContent = t[k];
   $('quien').placeholder = X('Ej. Marta', 'E.g. Martha'); $('dedica').placeholder = X('Familia Pérez', 'The Smith family');
   $('menos').ariaLabel = X('Quitar un puesto', 'Remove a seat'); $('mas').ariaLabel = X('Agregar un puesto', 'Add a seat');
-  $('paradas').innerHTML = PARADAS.map((p, i) => `<article class="parada${p.arriba ? ' arriba' : ''}" style="--i:${i}"><img src="fotos/${p.f}.jpg" alt="${T(p.t)}" style="object-position:${p.pos}"><div><h3>${T(p.t)}</h3><p>${T(p.d)}</p></div></article>`).join('');
+  $('paradas').innerHTML = PARADAS.map((p, i) => `<article class="parada${p.arriba ? ' arriba' : p.baja ? ' baja' : ''}" style="--i:${i}"><img src="fotos/${p.f}.jpg" alt="${T(p.t)}" style="object-position:${p.pos}"><div><h3>${T(p.t)}</h3><p>${T(p.d)}</p></div></article>`).join('');
   $('consejos').innerHTML = CONSEJOS.map(c => `<div><dt>${T(c[0])}</dt><dd>${T(c[1])}</dd></div>`).join('');
   $('creditos').innerHTML = CREDITOS.map(c => `<li><a href="https://commons.wikimedia.org/wiki/${c[3]}" target="_blank" rel="noopener">${c[0]}</a>, ${c[1]}, ${c[2]}, Wikimedia Commons (${X('recortada', 'cropped')})</li>`).join('');
   pinta(); postal();
