@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Anderson Tours, Playa Blanca</title>
+<meta name="claude:search" content="Muestra de app para un lanchero de Playa Blanca, Barú: recorrido por paradas con fotos, selector de puestos de una lancha de 25 pasajeros, reserva por WhatsApp y postal con la foto del turista. En español e inglés.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Paseo en lancha por Playa Blanca, Barú: nado, careteo, foto familiar y mapaches del manglar.">
+<meta name="theme-color" content="#0e55a8">
+<meta property="og:type" content="website"><meta property="og:title" content="Anderson Tours, Playa Blanca">
+<meta property="og:description" content="Nado, careteo, foto familiar en el mar y mapaches del manglar. Reserva por WhatsApp.">
+<meta property="og:image" content="https://raw.githubusercontent.com/haroldco45/anderson-playa-blanca/main/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="estilo.css"></head><body>
+<header class="hero"><img src="fotos/mar.jpg" alt="Playa Blanca, Barú, vista desde una lancha" id="fondo">
+  <div class="idioma" role="group" aria-label="Idioma / Language"><button id="es">Español</button><button id="en">English</button></div>
+  <div class="frase"><h1 id="lema"></h1><p id="intro"></p></div>
+  <div class="casco"><svg viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 0Q190 62 420-14V170H-20Z" fill="#fff"/><path d="M-20 14Q190 76 420 0V13Q190 89-20 27Z" fill="#0e55a8"/></svg><strong id="nombre"></strong></div>
+</header>
+<p class="muestra" id="muestra"></p>
+<main>
+<section class="ruta"><h2 id="tr"></h2><p class="sub" id="sr"></p><div id="paradas"></div></section>
+<section class="reserva" id="reservar"><div class="dos"><div>
+  <h2 id="tb"></h2><p class="sub" id="sb"></p>
+  <div class="lancha"><div class="puestos" id="puestos"></div></div>
+  <div class="contador"><button id="menos" type="button">−</button><output id="cuantos" aria-live="polite"></output><button id="mas" type="button">+</button></div>
+</div><div>
+  <form id="forma"><label><span id="l1"></span><input id="quien" autocomplete="name" maxlength="50"></label>
+  <label><span id="l2"></span><input id="dia" type="date"></label>
+  <label class="chk"><input id="toda" type="checkbox"><span id="l3"></span></label></form>
+  <p class="rot" id="rot"></p><div class="chat"><div class="globo" id="globo"></div></div>
+  <a class="btn" id="enviar" target="_blank" rel="noopener"></a><p class="nota" id="nota"></p>
+</div></div></section>
+<section class="postal"><div class="dos"><canvas id="lienzo" width="1080" height="1350" role="img" aria-label="Postal"></canvas><div>
+  <h2 id="tp"></h2><p class="sub" id="sp"></p>
+  <label><span id="l4"></span><input id="dedica" maxlength="32"></label>
+  <label class="btn azul"><span id="l5"></span><input type="file" id="foto" accept="image/*"></label>
+  <button class="btn linea" id="guardar" type="button"></button><p class="nota" id="np"></p></div></div></section>
+<section class="antes"><h2 id="ta"></h2><dl id="consejos"></dl></section>
+</main>
+<footer><strong>Desarrollada por Vibras Positivas HM — Derechos de Autor Reservados</strong><p id="pie"></p><details><summary id="cr"></summary><ul id="creditos"></ul></details></footer>
+<a class="fijo" href="#reservar" id="fijo"></a>
+<script src="datos.js"></script><script src="app.js"></script></body></html>
