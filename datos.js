@@ -6,6 +6,7 @@ const ANDERSON = {
   lanchero: 'Anderson Torres Anaya',
   lancha: 'Handy 1924',
   cupo: 25,
+  musica: { archivo: 'lib/caribe.mp3', inicio: 0.25, dura: 30.47619, volumen: 0.45 }, // pista original
   lema: ['Súbete, que Playa Blanca se vive desde el mar', 'Hop on: Playa Blanca is best lived from the sea'],
   intro: ['Un paseo en lancha para nadar, caretear y volver con la foto de toda la familia.', 'A boat trip to swim, snorkel and come home with the whole family in one photo.'],
 };

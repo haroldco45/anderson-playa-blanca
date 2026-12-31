@@ -31,7 +31,7 @@ function textos() {
   $('paradas').innerHTML = PARADAS.map((p, i) => `<article class="parada${p.arriba ? ' arriba' : p.baja ? ' baja' : ''}" style="--i:${i}"><img src="fotos/${p.f}.jpg" alt="${T(p.t)}" style="object-position:${p.pos}"><div><h3>${T(p.t)}</h3><p>${T(p.d)}</p></div></article>`).join('');
   $('consejos').innerHTML = CONSEJOS.map(c => `<div><dt>${T(c[0])}</dt><dd>${T(c[1])}</dd></div>`).join('');
   $('creditos').innerHTML = CREDITOS.map(c => `<li><a href="https://commons.wikimedia.org/wiki/${c[3]}" target="_blank" rel="noopener">${c[0]}</a>, ${c[1]}, ${c[2]}, Wikimedia Commons (${X('recortada', 'cropped')})</li>`).join('');
-  pinta(); postal();
+  pinta(); postal(); letrero();
 }
 function pinta() {
   [...$('puestos').children].forEach((b, i) => { b.className = i < n ? 'on' : ''; b.ariaLabel = X(`${i + 1} puestos`, `${i + 1} seats`); });
@@ -71,6 +71,24 @@ $('guardar').onclick = () => $('lienzo').toBlob(async b => {
   const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   $('np').textContent = X('Si no se descargó, toma una captura de pantalla de la postal.', 'If it did not download, take a screenshot of the postcard.');
 }, 'image/jpeg', .9);
+// Música: arranca con el primer toque (los celulares no dejan antes) y se quita con el botón
+let ac, sonando = false, quiere = st.get('musica', 'si') === 'si', cargando = null;
+const letrero = () => { $('musica').textContent = sonando ? X('Quitar música', 'Music off') : X('Poner música', 'Music on'); $('musica').ariaPressed = sonando; };
+async function suena() {
+  quiere = true; const M = ANDERSON.musica;
+  try {
+    ac ??= new (window.AudioContext || window.webkitAudioContext)(); ac.resume();
+    cargando ??= fetch(M.archivo).then(r => { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then(b => new Promise((ok, no) => ac.decodeAudioData(b, ok, no))).then(b => {
+      const s = ac.createBufferSource(), v = ac.createGain(); s.buffer = b; s.loop = true; s.loopStart = M.inicio; s.loopEnd = M.inicio + M.dura;
+      v.gain.setValueAtTime(0, ac.currentTime); v.gain.linearRampToValueAtTime(M.volumen, ac.currentTime + 1.2); s.connect(v).connect(ac.destination); s.start(0, M.inicio); });
+    await cargando; if (!quiere) return ac.suspend(); await ac.resume(); sonando = true;
+  } catch { cargando = null; sonando = false; }
+  letrero();
+}
+const calla = () => { quiere = false; sonando = false; ac?.suspend(); letrero(); };
+$('musica').onclick = e => { e.stopPropagation(); sonando ? calla() : suena(); st.set('musica', quiere ? 'si' : 'no'); };
+if (quiere) document.addEventListener('click', e => { if (quiere && !sonando && !e.target.closest('#enviar')) suena(); }, { once: true });
+document.addEventListener('visibilitychange', () => { if (sonando) document.hidden ? ac.suspend() : ac.resume(); });
 for (const l of ['es', 'en']) $(l).onclick = () => { L = l; st.set('lang', l); textos(); };
 const vigia = new IntersectionObserver(e => $('fijo').classList.toggle('fuera', e[0].isIntersecting)); vigia.observe($('reservar'));
 textos(); carga('fotos/baru.jpg');
